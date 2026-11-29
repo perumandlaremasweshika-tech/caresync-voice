@@ -134,28 +134,54 @@ speech.pitch = 1;
         </form>
       </section>
 
-      {reminder && (
-        <section className="reminder-card">
-          <h2>Reminder Created ✓</h2>
-          <p>Patient: {reminder.patient}</p>
-          <p>Medicine: {reminder.medicine}</p>
-          <p>Duration: {reminder.duration} days</p>
-          <p>Time: {reminder.time}</p>
-          <p>Language: {reminder.language}</p>
-          <button onClick={speakReminder}>
-            <button onClick={() => setAcknowledged(true)}>
-  ✓ I have received this reminder
-</button>
-{acknowledged && (
-  <p style={{ color: "green", fontWeight: "bold" }}>
-    ✓ Acknowledged — Patient received the reminder.
-  </p>
+{reminder && (
+  <section className="reminder-card">
+    <h2>Medication Reminder</h2>
+
+    <p>
+      <strong>Patient:</strong> {reminder.patient}
+    </p>
+
+    <p>
+      <strong>Medicine:</strong> {reminder.medicine}
+    </p>
+
+    <p>
+      <strong>Duration:</strong> {reminder.duration} days
+    </p>
+
+    <p>
+      <strong>Time:</strong> {reminder.time}
+    </p>
+
+    <p>
+      <strong>Language:</strong> {reminder.language}
+    </p>
+
+    <button onClick={speakReminder}>
+      Play Voice Reminder
+    </button>
+
+    <button onClick={() => setAcknowledged(true)}>
+      ✓ I have received this reminder
+    </button>
+
+    {acknowledged && (
+      <p
+        className="success-message"
+        style={{ color: "green", fontWeight: "bold" }}
+      >
+        ✓ Acknowledged — Patient received the reminder.
+      </p>
+    )}
+
+    <p>Making healthcare communication easier.</p>
+  </section>
 )}
-            🔊 Play Voice Reminder
-          </button>
-          <p>Demo only. Verify medication instructions with healthcare staff.</p>
-        </section>
-      )}
+
+<p className="disclaimer">
+  Demo only. Verify medication instructions with healthcare staff.
+</p> 
 
       <footer>Making healthcare communication easier.</footer>
     </main>
